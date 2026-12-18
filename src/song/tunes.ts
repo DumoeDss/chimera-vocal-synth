@@ -9,7 +9,7 @@
 import { DEMO_SONGS, type Lang } from "../wasm/engine.ts";
 
 /**
- * The language a demo song is in: one of the Latin-script languages EN/TR/FI chooses between, or a
+ * The language a demo song is in: one of the Latin-script languages EN/TR/ES/FI chooses between, or a
  * script with a front end of its own.
  */
 export type SongLang = Lang | "zh" | "ja" | "ko" | "ru";
@@ -26,10 +26,10 @@ export const SONG_LANG: Readonly<Record<string, SongLang>> = {
   "送别": "zh",
 };
 
-/** the languages EN/TR/FI chooses between (a Lang added to the engine must be added here too) */
-const LATIN: Record<Lang, true> = { en: true, tr: true, fi: true };
+/** the languages EN/TR/ES/FI chooses between (a Lang added to the engine must be added here too) */
+const LATIN: Record<Lang, true> = { en: true, tr: true, es: true, fi: true };
 
-/** whether a song's language is one EN/TR/FI chooses (picking the song sets it) */
+/** whether a song's language is one EN/TR/ES/FI chooses (picking the song sets it) */
 export const isLatin = (l: SongLang | undefined): l is Lang => l !== undefined && Object.hasOwn(LATIN, l);
 
 export interface Tune {
@@ -131,6 +131,7 @@ export const TUNES: readonly Tune[] = [...MOODS, ...SONGS];
 const LANG_NAMES: Record<SongLang, string> = {
   en: "English",
   tr: "Turkish",
+  es: "Spanish",
   fi: "Finnish",
   zh: "Mandarin",
   ja: "Japanese",
